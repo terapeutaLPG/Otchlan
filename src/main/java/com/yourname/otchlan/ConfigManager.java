@@ -1,10 +1,10 @@
 package com.yourname.otchlan;
 
+import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,6 +14,7 @@ public class ConfigManager {
     private FileConfiguration messagesConfig;
     private File messagesFile;
     private Map<String, String> messages;
+    private String prefix;
 
     public ConfigManager(OtchlanPlugin plugin) {
         this.plugin = plugin;
@@ -22,37 +23,41 @@ public class ConfigManager {
 
     public void loadConfig() {
         plugin.saveDefaultConfig();
+        plugin.reloadConfig();
         loadMessages();
     }
 
     private void loadMessages() {
         createMessagesFile();
         messagesConfig = YamlConfiguration.loadConfiguration(messagesFile);
+        messages.clear();
 
-        // Load default messages
-        messages.put("abyss-title", messagesConfig.getString("messages.abyss-title", "§8Otchłań"));
-        messages.put("collection-warning", messagesConfig.getString("messages.collection-warning",
-                "§cUWAGA! Za {time} sekund wszystkie przedmioty zostaną pochłonięte przez otchłań!"));
-        messages.put("items-collected", messagesConfig.getString("messages.items-collected",
-                "§aOtchłań pochłonęła {count} przedmiotów!"));
-        messages.put("abyss-opened", messagesConfig.getString("messages.abyss-opened",
-                "§aOtwarto otchłań!"));
-        messages.put("abyss-cleaned", messagesConfig.getString("messages.abyss-cleaned",
-                "§eOtchłań została automatycznie wyczyszczona."));
-        messages.put("abyss-full", messagesConfig.getString("messages.abyss-full",
-                "§cOtchłań jest pełna! {count} przedmiotów pozostało na ziemi."));
-        messages.put("abyss-available", messagesConfig.getString("messages.abyss-available",
-                "§aOtchłań jest teraz dostępna przez {time} sekund! Użyj /otchlan aby ją otworzyć."));
-        messages.put("abyss-closed", messagesConfig.getString("messages.abyss-closed",
-                "§cOtchłań została zamknięta. Spróbuj ponownie po następnym zbieraniu przedmiotów."));
-        messages.put("abyss-not-available", messagesConfig.getString("messages.abyss-not-available",
-                "§cOtchłań nie jest obecnie dostępna. Będzie dostępna po następnym zbieraniu przedmiotów."));
-        messages.put("players-only", messagesConfig.getString("messages.players-only",
-                "Ta komenda może być użyta tylko przez graczy!"));
-        messages.put("config-reloaded", messagesConfig.getString("messages.config-reloaded",
-                "Konfiguracja została przeładowana!"));
-        messages.put("no-permission", messagesConfig.getString("messages.no-permission",
-                "§cNie masz uprawnień do użycia tej komendy!"));
+        prefix = color(messagesConfig.getString("messages.prefix", "§8[§e§lOtchłań§8]§r "));
+
+        put("separator", "§8§m────────────────────────────");
+        put("abyss-title", "§e✦ §aOtchłań");
+        put("countdown", "{prefix}§aZa §b§l{time}§a sekund otchłań pochłonie przedmioty!");
+        put("countdown-final", "{prefix}§e§l{time}§a...");
+        put("items-collected", "{prefix}§aPochłonięto §b§l{count}§a przedmiotów!");
+        put("abyss-opened", "{prefix}§aOtworzono otchłań.");
+        put("abyss-cleaned", "{prefix}§7Otchłań została wyczyszczona.");
+        put("abyss-full", "{prefix}§cOtchłań jest pełna! §b{count}§c przedmiotów pozostało na ziemi.");
+        put("abyss-available", "{prefix}§a§lOtchłań jest otwarta przez §b{time}§a sekund! §7Użyj §e/otchlan");
+        put("abyss-closing-soon", "{prefix}§eOtchłań zamknie się za §b§l{time}§e sek.");
+        put("abyss-closed", "{prefix}§cOtchłań została zamknięta. §7Poczekaj na następne zbieranie.");
+        put("abyss-not-available", "{prefix}§cOtchłań jest obecnie zamknięta. §7Pojawi się po następnym zbieraniu.");
+        put("players-only", "{prefix}§cTa komenda jest tylko dla graczy!");
+        put("config-reloaded", "{prefix}§aKonfiguracja przeładowana!");
+        put("no-permission", "{prefix}§cBrak uprawnień!");
+    }
+
+    private void put(String key, String defaultValue) {
+        String raw = messagesConfig.getString("messages." + key, defaultValue);
+        messages.put(key, color(raw).replace("{prefix}", prefix));
+    }
+
+    private String color(String text) {
+        return ChatColor.translateAlternateColorCodes('&', text == null ? "" : text);
     }
 
     private void createMessagesFile() {
@@ -65,5 +70,9 @@ public class ConfigManager {
 
     public String getMessage(String key) {
         return messages.getOrDefault(key, "Message not found: " + key);
+    }
+
+    public String getPrefix() {
+        return prefix;
     }
 }

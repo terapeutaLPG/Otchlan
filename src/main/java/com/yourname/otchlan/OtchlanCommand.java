@@ -1,6 +1,6 @@
 package com.yourname.otchlan;
 
-import org.bukkit.ChatColor;
+import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -17,7 +17,7 @@ public class OtchlanCommand implements CommandExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
-            sender.sendMessage(ChatColor.RED + plugin.getConfigManager().getMessage("players-only"));
+            sender.sendMessage(plugin.getConfigManager().getMessage("players-only"));
             return true;
         }
 
@@ -25,30 +25,28 @@ public class OtchlanCommand implements CommandExecutor {
 
         if (args.length == 0) {
             if (!player.hasPermission("otchlan.use")) {
-                player.sendMessage(ChatColor.RED + plugin.getConfigManager().getMessage("no-permission"));
+                player.sendMessage(plugin.getConfigManager().getMessage("no-permission"));
                 return true;
             }
 
-            // Check if abyss is available
             if (!plugin.isAbyssOpen()) {
-                player.sendMessage(ChatColor.RED + plugin.getConfigManager().getMessage("abyss-not-available"));
+                player.sendMessage(plugin.getConfigManager().getMessage("abyss-not-available"));
+                player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0f, 1.0f);
                 return true;
             }
 
             player.openInventory(plugin.getAbyss());
-            String openMessage = plugin.getConfigManager().getMessage("abyss-opened");
-            player.sendMessage(ChatColor.GREEN + openMessage);
+            player.sendMessage(plugin.getConfigManager().getMessage("abyss-opened"));
             return true;
         }
 
         if (args[0].equalsIgnoreCase("reload")) {
             if (!player.hasPermission("otchlan.admin")) {
-                player.sendMessage(ChatColor.RED + plugin.getConfigManager().getMessage("no-permission"));
+                player.sendMessage(plugin.getConfigManager().getMessage("no-permission"));
                 return true;
             }
             plugin.reloadPlugin();
-            String reloadMessage = plugin.getConfigManager().getMessage("config-reloaded");
-            player.sendMessage(ChatColor.GREEN + reloadMessage);
+            player.sendMessage(plugin.getConfigManager().getMessage("config-reloaded"));
             return true;
         }
 
