@@ -1,0 +1,37 @@
+# Otchlan Plugin Configuration
+
+# Interval between item collections (in seconds)
+# Wartość domyślna: 300 (5 minut)
+collection-interval: 300
+
+# Warning time before collection (in seconds)
+# Czas ostrzeżenia przed zebraniem przedmiotów
+warning-time: 10
+
+# Automatically cleanup abyss when empty
+# Automatyczne czyszczenie otchłani gdy jest pusta
+auto-cleanup: true
+
+# Plugin settings
+settings:
+  # Maximum items that can be stored in abyss (9, 18, 27, 36, 45, 54)
+  # Maksymalna liczba slotów w otchłani
+  max-items: 54
+
+  # Time in seconds how long abyss stays open after collecting items
+  # Czas w sekundach przez jaki otchłań pozostaje otwarta po zebraniu przedmiotów
+  abyss-open-time: 30
+
+  # Worlds where items should be collected (empty = all worlds)
+  # Światy w których przedmioty mają być zbierane (puste = wszystkie światy)
+  enabled-worlds: []
+
+  # Exclude certain item types from collection
+  # Wyklucz określone typy przedmiotów z zbierania
+  excluded-items:
+    - BEDROCK
+    - BARRIER
+
+  # Minimum time an item must be on ground before collection (seconds)
+  # Minimalny czas przez jaki przedmiot musi leżeć na ziemi przed zebraniem
+  min-age: 0

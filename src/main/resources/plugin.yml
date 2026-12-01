@@ -1,0 +1,29 @@
+name: Otchlan
+version: 1.0.0
+main: com.yourname.otchlan.OtchlanPlugin
+api-version: 1.16
+author: jaruso99
+description: Plugin automatycznie zbierajacy przedmioty do wspolnego magazynu zwaanego otchlania
+website: https://github.com/yourname/otchlan
+prefix: Otchlan
+
+commands:
+  otchlan:
+    description: Otwiera interfejs otchlani lub przeladowuje plugin
+    usage: /otchlan [reload]
+    permission: otchlan.use
+    aliases: [abyss, otch]
+
+permissions:
+  otchlan.use:
+    description: Pozwala na korzystanie z otchlani
+    default: true
+  otchlan.admin:
+    description: Pozwala na przeladowanie pluginu
+    default: op
+  otchlan.*:
+    description: Daje wszystkie uprawnienia pluginu
+    default: op
+    children:
+      otchlan.use: true
+      otchlan.admin: true

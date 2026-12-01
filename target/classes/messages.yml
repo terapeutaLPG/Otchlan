@@ -1,0 +1,13 @@
+messages:
+  abyss-title: "§8Otchłań"
+  collection-warning: "§cUWAGA! Za {time} sekund wszystkie przedmioty zostaną pochłonięte przez otchłań!"
+  items-collected: "§aOtchłań pochłonęła {count} przedmiotów!"
+  abyss-opened: "§aOtwarto otchłań!"
+  abyss-cleaned: "§eOtchłań została automatycznie wyczyszczona."
+  abyss-full: "§cOtchłań jest pełna! {count} przedmiotów pozostało na ziemi."
+  abyss-available: "§aOtchłań jest teraz dostępna przez {time} sekund! Użyj /otchlan aby ją otworzyć."
+  abyss-closed: "§cOtchłań została zamknięta. Spróbuj ponownie po następnym zbieraniu przedmiotów."
+  abyss-not-available: "§cOtchłań nie jest obecnie dostępna. Będzie dostępna po następnym zbieraniu przedmiotów."
+  players-only: "Ta komenda może być użyta tylko przez graczy!"
+  config-reloaded: "Konfiguracja została przeładowana!"
+  no-permission: "§cNie masz uprawnień do użycia tej komendy!"
